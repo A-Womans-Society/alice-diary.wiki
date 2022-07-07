@@ -134,6 +134,28 @@ public class TestController {
     <a th:href="@{https://www.naver.com/}">NAVER로 이동합니다.</a>
     ```
 
+<br/>
+<br/>
+
+# Thymeleaf 페이지 레이아웃
+pom.xml에 의존을 추가한다.
+```xml
+<dependency>
+    <groupId>nz.net.ultraq.thymeleaf</groupId>
+    <artifactId>thymeleaf-layout-dialect</artifactId>
+</dependency>
+```
 
 
 
+
+```properties
+# WEB
+spring.thymeleaf.mode=HTML
+
+# thymeleaf
+#spring.thymeleaf.prefix=classpath:templates/
+#spring.thymeleaf.suffix=.html
+#spring.thymeleaf.cache=false
+이거 차이 다시 찾아보기
+```
