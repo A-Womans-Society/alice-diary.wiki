@@ -26,7 +26,12 @@ resources/templates 폴더 안에 thymeleafEx 폴더를 만든 후 해당 폴더
 <br/>
 
 # Thymeleaf 문법 설명
-
+```
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-thymeleaf</artifactId>
+</dependency>
+```
 
 
 
