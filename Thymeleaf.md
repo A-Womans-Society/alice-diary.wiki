@@ -25,15 +25,114 @@ resources/templates 폴더 안에 thymeleafEx 폴더를 만든 후 해당 폴더
 <br/>
 <br/>
 
-# Thymeleaf 문법 설명
-```
+# Thymeleaf 사용 방법
+`pom.xml`에 thymeleaf 의존을 추가한다.
+```xml
 <dependency>
   <groupId>org.springframework.boot</groupId>
   <artifactId>spring-boot-starter-thymeleaf</artifactId>
 </dependency>
 ```
 
+view로 사용할 **모든 html 태그**에 `<html xmlns:th="http://www.thymeleaf.org">`를 설정해야 한다.
 
+Controller를 통해 화면을 연결한다.
+```java
+@Controller
+public class TestController {
+	@RequestMapping("/")
+	public String index() {
+		return "index";
+	}
+}
+```
+
+<br/>
+<br/>
+
+# Thymeleaf 사용하기
+* `th:text="${출력할 값}"`
+  * 해당 태그에 값을 출력한다.
+    ```html
+    <span th:text="${hi}"></span>
+    ```
+* `th:each="${리스트}"`
+  * jstl의 반복문과 동일한 역할을 한다.(status도 존재함)
+  * 해당 태그에 변수 값을 출력한다.
+    ```html
+     <tr th:each="product : ${productList}">
+      <td th:text="${product.seq}"></td>
+      <td th:text="${product.name}"></td>
+      <td th:text="${product.price}"></td>
+      <td th:text="${product.quantity}"></td>
+    </tr>
+    ```
+  * status 변수는 기본적으로 **반복대상 오브젝트명 + Stat** 변수명으로 접근할 수 있으며 직접 명명할 수 있다.
+    ```html
+     기본적인 형태
+     <tr th:each="product : ${productList}">
+      <td th:text="${productStat.index}"></td>
+      <td th:text="${product.name}"></td>
+      <td th:text="${product.price}"></td>
+      <td th:text="${product.quantity}"></td>
+    </tr>
+
+     개발자가 명명
+     <tr th:each="product, status : ${productList}">
+      <td th:text="${status.index}"></td>
+      <td th:text="${product.name}"></td>
+      <td th:text="${product.price}"></td>
+      <td th:text="${product.quantity}"></td>
+    </tr>
+    ```
+  * status 변수의 기능  
+    |이름|기능|
+    |:---:|---|
+    |index|현재 반복 인덱스(0부터 시작)|
+    |count|현재 반복 인덱스(1부터 시작)|
+    |size|총 요소 수|
+    |current|현재 요소|
+    |even|현재 반복이 짝수인지 여부(boolean)|
+    |odd|현재 반복이 홀수인지 여부(boolean)|
+    |first|현재 반복이 첫번째인지 여부(boolean)|
+    |last|현재 반복이 마지막인지 여부(boolean)|
+* `th:if="${boolean값}"`, `th:unless="${boolean값}"`
+  * 조건문 역할을 한다.(unless = else)
+    ```html
+    현재 인덱스가 짝수면 "짝수", 홀수면 "홀수" 출력하기
+     <tr th:each="product, status : ${productList}">
+      <td th:if="${status.even}" th:text="짝수"></td>
+      <td th:unless="${status.even}" th:text="홀수"></td>
+      <td th:text="${product.name}"></td>
+      <td th:text="${product.price}"></td>
+      <td th:text="${product.quantity}"></td>
+    </tr>
+    ```
+* `th:switch="${변수}"`, `th:case="${변수의 조건 값}"`
+  * 조건문 역할을 한다.
+    ```html
+    현재 인덱스가 짝수면 "짝수", 홀수면 "홀수" 출력하기
+     <tr th:each="product, status : ${productList}">
+      <td th:switch="${status.even}">
+        <span th:case=true>짝수</span>
+        <span th:case=false>홀수</span>
+      </td>
+      <td th:text="${product.name}"></td>
+      <td th:text="${product.price}"></td>
+      <td th:text="${product.quantity}"></td>
+    </tr>
+    ```
+* `th:href="@{url}"`
+  * 링크를 추가하는 역할을 한다.
+  * Absolute URL고 Context-relative URL으로 구분할 수 있다.
+    * Absolute URL : `http://` 또는 `https://`로 시작하는 URL
+    * Context-relative URL : 애플리케이션 서버 내부를 이동하는 방법이라고 생각하면 된다.
+  * 링크 이동 시 파라미터값을 전달할 경우 함께 작성한다.(Get 방식으로 전달된다)
+    ```html
+    <a th:href="@{/ex01}">예제 1로 이동합니다.</a>
+    <a th:href="@{/ex02(param1="파라미터1", param2="파라미터2"}">예제 2로 파라미터와 함께 이동합니다.</a>
+    <a th:href="@{https://www.naver.com/}">NAVER로 이동합니다.</a>
+    ```
 
 
 
