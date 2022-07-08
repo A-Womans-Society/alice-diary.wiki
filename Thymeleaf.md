@@ -145,9 +145,15 @@ pom.xml에 의존을 추가한다.
     <artifactId>thymeleaf-layout-dialect</artifactId>
 </dependency>
 ```
+<br/>
+<br/>
 
-
-
+# Thymeleaf에서 javascript 사용하기
+```html
+<script th:inline="javascript">   
+  script 내부에서 사용 할 수 있습니다. 
+</script>
+```
 
 ```properties
 # WEB
